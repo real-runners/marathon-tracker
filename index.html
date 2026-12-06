@@ -11,7 +11,8 @@
   --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
   --text:#f0f0f5; --muted:#888899; --accent:#ff5c35; --gold:#f5c842; --bib:#60a5fa;
   --paid-bg:rgba(22,163,74,0.15); --paid-text:#4ade80; --paid-border:rgba(74,222,128,0.3);
-  --unpaid-bg:rgba(239,68,68,0.12); --unpaid-text:#f87171; --unpaid-border:rgba(248,113,113,0.3);
+  --pending-bg:rgba(245,158,11,0.12); --pending-text:#fbbf24; --pending-border:rgba(251,191,36,0.3);
+  --unpaid-text:#f87171; --unpaid-border:rgba(248,113,113,0.3);
   --radius:12px; --font:'Barlow','Segoe UI',sans-serif; --font-d:'Barlow Condensed','Segoe UI',sans-serif;
 }
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap');
@@ -27,10 +28,10 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
 .live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center}
 .stat-num{font-family:var(--font-d);font-size:22px;font-weight:800;line-height:1;margin-bottom:3px}
-.stat-num.total{color:var(--text)}.stat-num.paid{color:var(--paid-text)}.stat-num.unpaid{color:var(--unpaid-text)}.stat-num.bib{color:var(--bib)}
+.stat-num.total{color:var(--text)}.stat-num.bib{color:var(--bib)}.stat-num.pending{color:var(--pending-text)}
 .stat-label{font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 
 .filter-row{display:flex;flex-direction:column;gap:8px}
@@ -40,7 +41,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
 .search-input::placeholder{color:var(--muted)}.search-input:focus{border-color:var(--accent)}
 .filter-group{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .filter-group::-webkit-scrollbar{display:none}
-.filter-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.filter-btn{padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:var(--font);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
 .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .category-row{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0;scrollbar-width:none}
@@ -61,13 +62,9 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
 .race-badge{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:rgba(245,200,66,.12);color:var(--gold);border:1px solid rgba(245,200,66,.25)}
 .runner-num{font-size:12px;color:var(--muted);font-weight:500}
 .runner-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-.action-group{display:flex;gap:4px}
-.fee-badge{padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
-.fee-paid{background:var(--paid-bg);color:var(--paid-text);border:1px solid var(--paid-border)}
-.fee-unpaid{background:var(--unpaid-bg);color:var(--unpaid-text);border:1px solid var(--unpaid-border)}
-.mark-btn{font-family:var(--font);font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid rgba(74,222,128,.35);background:rgba(22,163,74,.1);color:var(--paid-text);cursor:pointer;white-space:nowrap}
-.bib-btn{font-family:var(--font);font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid rgba(96,165,250,.35);background:rgba(96,165,250,.1);color:var(--bib);cursor:pointer;white-space:nowrap}
-.bib-done{font-size:10px;font-weight:700;color:var(--bib);padding:2px 6px;background:rgba(96,165,250,0.1);border-radius:4px;border:1px solid rgba(96,165,250,0.2)}
+.fee-badge{padding:3px 7px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--paid-bg);color:var(--paid-text);border:1px solid var(--paid-border)}
+.bib-btn{font-family:var(--font);font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid rgba(96,165,250,.35);background:rgba(96,165,250,.12);color:var(--bib);cursor:pointer;white-space:nowrap}
+.bib-done{font-size:11px;font-weight:700;color:var(--bib);padding:3px 8px;background:rgba(96,165,250,0.1);border-radius:4px;border:1px solid rgba(96,165,250,0.25)}
 .state-box{text-align:center;padding:60px 24px;color:var(--muted)}
 .refresh-bar{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);z-index:200}
 .refresh-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-family:var(--font);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
@@ -119,24 +116,18 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
     </div>
   </div>
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-num total" id="s-total">—</div><div class="stat-label">Total</div></div>
-    <div class="stat-card"><div class="stat-num paid" id="s-paid">—</div><div class="stat-label">Paid</div></div>
-    <div class="stat-card"><div class="stat-num unpaid" id="s-unpaid">—</div><div class="stat-label">Unpaid</div></div>
-    <div class="stat-card"><div class="stat-num bib" id="s-bib">—</div><div class="stat-label">BIB Kit</div></div>
+    <div class="stat-card"><div class="stat-num total" id="s-total">—</div><div class="stat-label">Total Paid</div></div>
+    <div class="stat-card"><div class="stat-num bib" id="s-bib">—</div><div class="stat-label">BIB Delivered</div></div>
+    <div class="stat-card"><div class="stat-num pending" id="s-pending">—</div><div class="stat-label">BIB Pending</div></div>
   </div>
   <div class="filter-row">
     <div class="search-wrap">
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input class="search-input" id="search-input" placeholder="Search by name or WhatsApp number..." type="search"/>
-    </div>
-    <div class="filter-group">
-      <button class="filter-btn active" data-pay="all" onclick="setPayFilter('all')">All Pay</button>
-      <button class="filter-btn" data-pay="paid" onclick="setPayFilter('paid')">Paid</button>
-      <button class="filter-btn" data-pay="unpaid" onclick="setPayFilter('unpaid')">Unpaid</button>
+      <input class="search-input" id="search-input" placeholder="Search by name, BIB no, or WhatsApp number..." type="search"/>
     </div>
     <div class="filter-group">
       <button class="filter-btn active" data-bib="all" onclick="setBibFilter('all')">All BIB</button>
-      <button class="filter-btn" data-bib="received" onclick="setBibFilter('received')">BIB Received</button>
+      <button class="filter-btn" data-bib="received" onclick="setBibFilter('received')">BIB Delivered</button>
       <button class="filter-btn" data-bib="pending" onclick="setBibFilter('pending')">BIB Pending</button>
     </div>
   </div>
@@ -151,43 +142,6 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
 <div class="refresh-bar">
   <span id="last-updated">Not yet loaded</span>
   <button class="refresh-btn" onclick="fetchData()">↻ Refresh</button>
-</div>
-
-<!-- PAYMENT MODAL -->
-<div class="modal-overlay" id="pay-modal" style="display:none" onclick="if(event.target===this)closePayModal()">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-runner-name" id="p-name">Runner Name</div>
-    <div class="modal-sub" id="p-meta">Payment Processing</div>
-
-    <div class="modal-label">Amount (₹)</div>
-    <input class="modal-input" id="p-amount" type="number" placeholder="Enter amount (e.g. 649)" />
-    
-    <div class="modal-label">Payment Method</div>
-    <div class="opt-grid">
-      <div class="opt-btn" id="m-cash" onclick="selectPayMethod('cash')">Cash</div>
-      <div class="opt-btn" id="m-upi" onclick="selectPayMethod('upi')">UPI</div>
-    </div>
-
-    <div id="upi-sub-section" style="display:none">
-      <div class="modal-label">UPI Receiver</div>
-      <div class="opt-grid">
-        <div class="opt-btn" id="u-org" onclick="selectUpiSub('org')">Organizer</div>
-        <div class="opt-btn" id="u-coord" onclick="selectUpiSub('coord')">Coordinator</div>
-      </div>
-    </div>
-
-    <div id="dynamic-input-section" style="display:none">
-      <div class="modal-label" id="dyn-label">Details</div>
-      <input class="modal-input" id="dyn-input" type="text" />
-    </div>
-
-    <div class="modal-label">Admin PIN</div>
-    <input class="modal-input" id="p-pw" type="password" placeholder="••••" />
-    <div class="modal-error" id="p-err"></div>
-    <button class="modal-confirm-btn" id="p-btn" onclick="confirmPayment()">✓ Save Payment</button>
-    <button class="modal-cancel-btn" onclick="closePayModal()">Cancel</button>
-  </div>
 </div>
 
 <!-- BIB HANDOVER MODAL -->
@@ -208,7 +162,7 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
       <input class="modal-input" id="b-messenger-input" type="text" placeholder="Enter messenger name" />
     </div>
 
-    <div class="modal-label">Admin PIN</div>
+    <div class="modal-label">Volunteer PIN</div>
     <input class="modal-input" id="b-pw" type="password" placeholder="••••" />
     <div class="modal-error" id="b-err"></div>
     <button class="modal-confirm-btn" id="b-btn" onclick="confirmBibHandover()">✓ Confirm Handover</button>
@@ -226,16 +180,18 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:2
     <div class="details-grid">
       <div class="detail-item"><div class="detail-label">First Name</div><div class="detail-val" id="d-first">—</div></div>
       <div class="detail-item"><div class="detail-label">Last Name</div><div class="detail-val" id="d-last">—</div></div>
-      <div class="detail-item"><div class="detail-label">BIB No</div><div class="detail-val" id="d-bibno">—</div></div>
+      <div class="detail-item"><div class="detail-label">BIB No (Col P)</div><div class="detail-val" id="d-bibno">—</div></div>
       <div class="detail-item"><div class="detail-label">Gender</div><div class="detail-val" id="d-gender">—</div></div>
       <div class="detail-item"><div class="detail-label">Date of Birth</div><div class="detail-val" id="d-dob">—</div></div>
       <div class="detail-item"><div class="detail-label">Race Category</div><div class="detail-val" id="d-race">—</div></div>
       <div class="detail-item"><div class="detail-label">WhatsApp Number</div><div class="detail-val" id="d-phone">—</div></div>
       <div class="detail-item"><div class="detail-label">T-Shirt Size</div><div class="detail-val" id="d-tshirt">—</div></div>
+      <div class="detail-item"><div class="detail-label">Paid Status (Col L)</div><div class="detail-val" id="d-paid">—</div></div>
       <div class="detail-item"><div class="detail-label">Payment Mode (Col M)</div><div class="detail-val" id="d-paym">—</div></div>
-      <div class="detail-item"><div class="detail-label">Amount Paid (Col N)</div><div class="detail-val" id="d-amt">—</div></div>
-      <div class="detail-item"><div class="detail-label">BIB Kit Status (Col O)</div><div class="detail-val" id="d-bibm">—</div></div>
-      <div class="detail-item"><div class="detail-label">Logged User (Col Q)</div><div class="detail-val" id="d-user">—</div></div>
+      <div class="detail-item"><div class="detail-label">UPI Transaction ID (Col N)</div><div class="detail-val" id="d-txnid">—</div></div>
+      <div class="detail-item"><div class="detail-label">Cash Hand Overed To (Col O)</div><div class="detail-val" id="d-cash">—</div></div>
+      <div class="detail-item"><div class="detail-label">BIB Kit Status (Col Q)</div><div class="detail-val" id="d-bibm">—</div></div>
+      <div class="detail-item"><div class="detail-label">Handed Over By Volunteer (Col R)</div><div class="detail-val" id="d-user">—</div></div>
     </div>
     <button class="modal-cancel-btn" onclick="closeDetailsModal()">Close</button>
   </div>
@@ -256,13 +212,24 @@ function getDeviceId() {
 }
 
 const COL = {
-  FIRST: "First Name", LAST: "Last Name", GENDER: "Gender", RACE: "Race Category",
-  PHONE: "WhatsApp Number", PAID: "Paid", DOB: "Date of birth", TSHIRT: "T Shirts Size",
-  PAY_DETAILS: "Mode", AMOUNT: "Amount", BIB_HANDOVER: "Kit Delivered", BIB_NO: "BIB No", USER: "User"
+  FIRST: "First Name",
+  LAST: "Last Name",
+  GENDER: "Gender",
+  DOB: "Date of birth",
+  RACE: "Race Category",
+  PHONE: "WhatsApp Number",
+  TSHIRT: "T Shirts Size",
+  PAID: "Paid Status",
+  MODE: "Mode",
+  TXN_ID: "Transaction ID",
+  CASH_TO: "Cash hand overed to",
+  BIB_NO: "BIB No",
+  BIB_HANDOVER: "Kit Delivered",
+  USER: "User"
 };
 
-let runners=[], payFilter="all", bibFilter="all", cat="all", q="", pendingPay=null, pendingBib=null;
-let payMethod="", upiSub="", bibTarget="";
+let runners=[], bibFilter="all", cat="all", q="", pendingBib=null;
+let bibTarget="";
 let cbCounter = 0;
 let activeMarathons = [];
 let currentMarathonId = "";
@@ -270,7 +237,7 @@ let currentMarathonId = "";
 function setTitle(name) {
   const w = (name || "Marathon Tracker").split(" "), last = w.pop();
   document.getElementById("title-el").innerHTML = w.join(" ") + " <span>" + last + "</span>";
-  document.title = name + " — Registration Tracker";
+  document.title = name + " — BIB Tracker";
 }
 
 function renderEventSelector() {
@@ -350,7 +317,6 @@ async function fetchData() {
   }
 }
 
-const isPaid = v => v && /^(yes|paid|true|1|y)$/i.test(String(v).trim());
 const isBibReceived = v => v && String(v).trim().length > 0;
 const extractKm = raw => {
   if (!raw) return "N/A";
@@ -361,12 +327,10 @@ const extractKm = raw => {
 const esc = s => String(s).replace(/'/g,"\\'").replace(/"/g,"&quot;");
 
 function updateStats() {
-  const p = runners.filter(r => isPaid(getFieldValue(r, ["Paid", "paid"]))).length;
-  const b = runners.filter(r => isBibReceived(getFieldValue(r, ["Kit Delivered", "BIB Kit Status", "BIB Status"]))).length;
+  const b = runners.filter(r => isBibReceived(getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered"]))).length;
   document.getElementById("s-total").textContent = runners.length;
-  document.getElementById("s-paid").textContent = p;
-  document.getElementById("s-unpaid").textContent = runners.length - p;
-  document.getElementById("s-bib").textContent = b + "/" + runners.length;
+  document.getElementById("s-bib").textContent = b;
+  document.getElementById("s-pending").textContent = runners.length - b;
 }
 
 function buildCats() {
@@ -378,11 +342,6 @@ function buildCats() {
 }
 
 function setCat(c) { cat = c; buildCats(); render(); }
-function setPayFilter(f) {
-  payFilter = f;
-  document.querySelectorAll('[data-pay]').forEach(b => b.classList.toggle('active', b.dataset.pay === f));
-  render();
-}
 function setBibFilter(f) {
   bibFilter = f;
   document.querySelectorAll('[data-bib]').forEach(b => b.classList.toggle('active', b.dataset.bib === f));
@@ -395,20 +354,14 @@ function render() {
     const first = getFieldValue(r, [COL.FIRST, "First Name"]);
     const last = getFieldValue(r, [COL.LAST, "Last Name"]);
     const name = (first + " " + last).toLowerCase();
-    const phone = String(getFieldValue(r, [COL.PHONE, "WhatsApp Number", "Phone"])).toLowerCase();
+    const phone = String(getFieldValue(r, [COL.PHONE, "WhatsApp Number"])).toLowerCase();
+    const bibNo = String(getFieldValue(r, [COL.BIB_NO, "BIB No"])).toLowerCase();
     
-    const paidVal = getFieldValue(r, [COL.PAID, "Paid"]);
-    const paid = isPaid(paidVal);
-    
-    const bibVal = getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered", "BIB Kit Status"]);
+    const bibVal = getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered"]);
     const bibDone = isBibReceived(bibVal);
-    
     const km = extractKm(getFieldValue(r, [COL.RACE, "Race Category"]));
 
-    if (sq && !name.includes(sq) && !phone.includes(sq)) return false;
-    
-    if (payFilter === "paid" && !paid) return false;
-    if (payFilter === "unpaid" && paid) return false;
+    if (sq && !name.includes(sq) && !phone.includes(sq) && !bibNo.includes(sq)) return false;
     if (bibFilter === "received" && !bibDone) return false;
     if (bibFilter === "pending" && bibDone) return false;
     if (cat !== "all" && km !== cat) return false;
@@ -424,9 +377,8 @@ function render() {
     const first = getFieldValue(r, [COL.FIRST, "First Name"]);
     const last = getFieldValue(r, [COL.LAST, "Last Name"]);
     const km = extractKm(getFieldValue(r, [COL.RACE, "Race Category"]));
-    const paidVal = getFieldValue(r, [COL.PAID, "Paid"]);
-    const paid = isPaid(paidVal);
-    const bibVal = getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered", "BIB Kit Status"]);
+    const mode = getFieldValue(r, [COL.MODE, "Mode"]);
+    const bibVal = getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered"]);
     const bibDone = isBibReceived(bibVal);
     const bibNo = getFieldValue(r, [COL.BIB_NO, "BIB No"]);
     const phone = getFieldValue(r, [COL.PHONE, "WhatsApp Number"]);
@@ -446,108 +398,14 @@ function render() {
           </div>
         </div>
         <div class="runner-right">
-          <span class="fee-badge ${paid ? "fee-paid" : "fee-unpaid"}">${paid ? "Paid" : "Unpaid"}</span>
-          <div class="action-group">
-            ${!paid ? `<button class="mark-btn" onclick="openPayModal(${ri},'${esc(first+" "+last)}')">✓ Pay</button>` : ""}
-            ${!bibDone ? `<button class="bib-btn" onclick="openBibModal(${ri},'${esc(first+" "+last)}')">📦 BIB</button>` : `<span class="bib-done">✓ Kit Out</span>`}
-          </div>
+          <span class="fee-badge">Paid${mode ? " • " + mode : ""}</span>
+          ${!bibDone ? `<button class="bib-btn" onclick="openBibModal(${ri},'${esc(first+" "+last)}')">📦 Deliver BIB</button>` : `<span class="bib-done">✓ Delivered</span>`}
         </div>
       </div>`;
   }).join("");
 }
 
 document.getElementById("search-input").addEventListener("input", function(){ q = this.value; render(); });
-
-/* PAYMENT MODAL LOGIC */
-function openPayModal(rowIndex, name) {
-  pendingPay = { rowIndex, name };
-  payMethod = ""; upiSub = "";
-  document.getElementById("p-name").textContent = name;
-  document.getElementById("p-amount").value = "";
-  document.getElementById("m-cash").className = "opt-btn";
-  document.getElementById("m-upi").className = "opt-btn";
-  document.getElementById("upi-sub-section").style.display = "none";
-  document.getElementById("dynamic-input-section").style.display = "none";
-  document.getElementById("dyn-input").value = "";
-  document.getElementById("p-pw").value = "";
-  document.getElementById("p-err").className = "modal-error";
-  document.getElementById("pay-modal").style.display = "flex";
-}
-function closePayModal() { document.getElementById("pay-modal").style.display = "none"; pendingPay = null; }
-
-function selectPayMethod(m) {
-  payMethod = m;
-  document.getElementById("m-cash").className = "opt-btn " + (m==='cash'?'active':'');
-  document.getElementById("m-upi").className = "opt-btn " + (m==='upi'?'active':'');
-  const dynSec = document.getElementById("dynamic-input-section");
-  const upiSec = document.getElementById("upi-sub-section");
-
-  if (m === 'cash') {
-    upiSec.style.display = "none";
-    dynSec.style.display = "block";
-    document.getElementById("dyn-label").textContent = "Handed-over Person Name";
-    document.getElementById("dyn-input").placeholder = "Enter receiver name";
-    document.getElementById("dyn-input").maxLength = 50;
-  } else {
-    upiSec.style.display = "block";
-    dynSec.style.display = "none";
-    document.getElementById("u-org").className = "opt-btn";
-    document.getElementById("u-coord").className = "opt-btn";
-  }
-}
-
-function selectUpiSub(sub) {
-  upiSub = sub;
-  document.getElementById("u-org").className = "opt-btn " + (sub==='org'?'active':'');
-  document.getElementById("u-coord").className = "opt-btn " + (sub==='coord'?'active':'');
-  const dynSec = document.getElementById("dynamic-input-section");
-  dynSec.style.display = "block";
-  document.getElementById("dyn-label").textContent = "Last 4 Digits of UPI Txn ID";
-  document.getElementById("dyn-input").placeholder = "e.g. 8492";
-  document.getElementById("dyn-input").maxLength = 4;
-}
-
-async function confirmPayment() {
-  if (!pendingPay) return;
-  const pin = document.getElementById("p-pw").value.trim();
-  const amtVal = document.getElementById("p-amount").value.trim();
-  const dynVal = document.getElementById("dyn-input").value.trim();
-
-  if (!amtVal || isNaN(amtVal) || Number(amtVal) <= 0) return setPayErr("Please enter a valid payment amount.");
-
-  let detailsStr = "";
-  if (payMethod === 'cash') {
-    if (!dynVal) return setPayErr("Please enter cash recipient name.");
-    detailsStr = "Cash > " + dynVal;
-  } else if (payMethod === 'upi') {
-    if (!upiSub) return setPayErr("Please select UPI Receiver (Organizer or Coordinator).");
-    if (!dynVal) return setPayErr("Please enter the last 4 digits of the UPI Txn ID.");
-    if (dynVal.length !== 4 || !/^\d{4}$/.test(dynVal)) return setPayErr("Please enter exactly 4 numeric digits.");
-
-    if (upiSub === 'org') {
-      detailsStr = "UPI > Organizer > " + dynVal;
-    } else if (upiSub === 'coord') {
-      detailsStr = "UPI > Coordinator > " + dynVal;
-    }
-  } else return setPayErr("Please select a payment method.");
-
-  if (!pin) return setPayErr("Please enter your Admin PIN.");
-
-  try {
-    const res = await jsonp(APPS_SCRIPT_URL, {
-      action: "markPaid",
-      marathonId: currentMarathonId,
-      rowIndex: pendingPay.rowIndex,
-      pin: pin,
-      details: detailsStr,
-      amount: amtVal
-    });
-    if (res.error) throw new Error(res.error);
-    fetchData(); closePayModal();
-    toast("Payment saved successfully!");
-  } catch(e) { setPayErr(e.message); }
-}
-function setPayErr(msg) { const el = document.getElementById("p-err"); el.textContent = msg; el.className = "modal-error show"; }
 
 /* BIB MODAL LOGIC */
 function openBibModal(rowIndex, name) {
@@ -557,6 +415,7 @@ function openBibModal(rowIndex, name) {
   document.getElementById("b-runner").className = "opt-btn";
   document.getElementById("b-messenger").className = "opt-btn";
   document.getElementById("messenger-input-section").style.display = "none";
+  document.getElementById("b-messenger-input").value = "";
   document.getElementById("b-pw").value = "";
   document.getElementById("b-err").className = "modal-error";
   document.getElementById("bib-modal").style.display = "flex";
@@ -582,7 +441,7 @@ async function confirmBibHandover() {
     handoverStr = "Messenger > " + mName;
   } else return setBibErr("Please select handover option.");
 
-  if (!pin) return setBibErr("Please enter your Admin PIN.");
+  if (!pin) return setBibErr("Please enter your Volunteer PIN.");
 
   try {
     const res = await jsonp(APPS_SCRIPT_URL, {
@@ -609,13 +468,15 @@ function openDetailsModal(rowIndex) {
   const race = getFieldValue(r, [COL.RACE, "Race Category"]);
   const bibno = getFieldValue(r, [COL.BIB_NO, "BIB No"]);
   const gender = getFieldValue(r, [COL.GENDER, "Gender"]);
-  const dob = getFieldValue(r, [COL.DOB, "Date of birth", "DOB"]);
-  const phone = getFieldValue(r, [COL.PHONE, "WhatsApp Number", "Phone"]);
-  const tshirt = getFieldValue(r, [COL.TSHIRT, "T Shirts Size", "T-Shirt Size"]);
-  const paym = getFieldValue(r, ["Mode", "Payment Details", "Payment String"]);
-  const amt = getFieldValue(r, ["Amount", "Amount Paid"]);
-  const bibm = getFieldValue(r, ["Kit Delivered", "BIB Kit Status", "BIB Kit Details"]);
-  const user = getFieldValue(r, ["User", "Admin User", "Logged User"]);
+  const dob = getFieldValue(r, [COL.DOB, "Date of birth"]);
+  const phone = getFieldValue(r, [COL.PHONE, "WhatsApp Number"]);
+  const tshirt = getFieldValue(r, [COL.TSHIRT, "T Shirts Size"]);
+  const paid = getFieldValue(r, [COL.PAID, "Paid Status"]);
+  const mode = getFieldValue(r, [COL.MODE, "Mode"]);
+  const txnid = getFieldValue(r, [COL.TXN_ID, "Transaction ID"]);
+  const cashto = getFieldValue(r, [COL.CASH_TO, "Cash hand overed to"]);
+  const bibm = getFieldValue(r, [COL.BIB_HANDOVER, "Kit Delivered"]);
+  const user = getFieldValue(r, [COL.USER, "User"]);
 
   document.getElementById("d-name").textContent = (first + " " + last).trim() || "Runner Profile";
   document.getElementById("d-meta").textContent = extractKm(race);
@@ -627,9 +488,11 @@ function openDetailsModal(rowIndex) {
   document.getElementById("d-race").textContent = race || "—";
   document.getElementById("d-phone").textContent = phone || "—";
   document.getElementById("d-tshirt").textContent = tshirt || "—";
-  document.getElementById("d-paym").textContent = paym || "—";
-  document.getElementById("d-amt").textContent = amt ? ("₹" + amt) : "—";
-  document.getElementById("d-bibm").textContent = bibm || "—";
+  document.getElementById("d-paid").textContent = paid || "Yes";
+  document.getElementById("d-paym").textContent = mode || "—";
+  document.getElementById("d-txnid").textContent = txnid || "—";
+  document.getElementById("d-cash").textContent = cashto || "—";
+  document.getElementById("d-bibm").textContent = bibm || "Pending";
   document.getElementById("d-user").textContent = user || "—";
   document.getElementById("details-modal").style.display = "flex";
 }
